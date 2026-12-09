@@ -1,6 +1,6 @@
 import unittest
 
-from app import calculate_average, calculate_grade, find_highest
+from app import calculate_average, calculate_grade
 
 
 class TestCalculateGrade(unittest.TestCase):
@@ -25,15 +25,11 @@ class TestCalculateGrade(unittest.TestCase):
             calculate_grade(101)
 
 
-class TestListFunctions(unittest.TestCase):
+class TestCalculateAverage(unittest.TestCase):
     def test_average(self):
         self.assertEqual(calculate_average([85, 92, 78]), 85)
         self.assertEqual(calculate_average([85, 95]), 90)
         self.assertEqual(calculate_average([70]), 70)
-
-    def test_find_highest(self):
-        self.assertEqual(find_highest(["Alice", "Bob", "Carol"], [85, 92, 78]), ("Bob", 92))
-        self.assertEqual(find_highest(["Alice"], [60]), ("Alice", 60))
 
 
 if __name__ == "__main__":

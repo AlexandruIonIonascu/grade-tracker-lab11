@@ -1,13 +1,13 @@
 # Lab 11 — Grade Tracker: ghid pentru instructor
 
-Construiești live, cu studenții, extensia programului de la Functions (`calculate_grade` + `display_report`): `for`, validare cu excepții, liste, teste. Aceeași structură ca proiectul final ([Evaluative Conditioning](https://github.com/AlexandruIonIonascu/EvaluativeConditioning)), la scară mică. Durată: **~50 de minute**.
+Construiești live, cu studenții, extensia programului de la Functions (`calculate_grade` + `display_report`): `for`, validare cu excepții, liste, teste. Aceeași structură ca proiectul final ([Evaluative Conditioning](https://github.com/AlexandruIonIonascu/EvaluativeConditioning)), la scară mică. Durată: **~45 de minute**.
 
 | Fișier | Rol |
 | --- | --- |
 | `EXERCISE.md` | Cerința pentru studenți (engleză). |
 | `app.py` | Punct de plecare: programul de la Functions, pentru **un** student. Aici scrii live. |
 | `tests.py` | Schelet gol, pentru testele scrise live. |
-| `solution/` | Soluția completă (5 teste). Nu o proiecta. |
+| `solution/` | Soluția completă (4 teste). Nu o proiecta. |
 
 Rulare: `python app.py`, `python tests.py` (pentru soluție: `cd solution`).
 
@@ -18,7 +18,7 @@ Rulare: `python app.py`, `python tests.py` (pentru soluție: `cd solution`).
 | Aici | În proiect |
 | --- | --- |
 | `read_int_in_range(prompt, low, high)`, folosit pentru scoruri și pentru numărul de studenți | aceeași funcție pentru ratinguri `1–7`, folosită la pre-test și post-test |
-| `for` + `.append()` în două liste paralele (`names`, `scores`) | `for` pe cele 4 nume; liste paralele (opțiunea B din proiect) |
+| `for` + `.append()` într-o listă (`scores`) | `for` pe cele 4 nume; liste pentru scoruri |
 | `calculate_average(scores)` | media schimbărilor pe condiție |
 | `calculate_grade` cu praguri | `interpret_effect` cu praguri (`0.5`, `2.0`) |
 | `tests.py`: frontiere + `assertRaises` | cel puțin un test relevant |
@@ -33,11 +33,11 @@ Spune explicit: în proiect nu întrebi „câți studenți?”, pentru că cele
 | 0–5 | **1** — punctul de plecare și ce lipsește |
 | 5–17 | **2** — validarea cu `try/except` |
 | 17–27 | **3** — `for` și liste |
-| 27–37 | **4** — sumar: medie și maxim |
-| 37–45 | **5** — teste |
-| 45–50 | **6** — modificări live |
+| 27–34 | **4** — sumar: media |
+| 34–42 | **5** — teste |
+| 42–47 | **6** — modificări live |
 
-Metodă: înainte să scrii, întreabă „ce ar trebui să facă?”; înainte să rulezi, „ce credeți că afișează?”. Dacă ești în urmă, scrie doar `calculate_average` și testul ei; `find_highest` îl parcurgi pe soluție.
+Metodă: înainte să scrii, întreabă „ce ar trebui să facă?”; înainte să rulezi, „ce credeți că afișează?”. Dacă ești în urmă, scrie doar `calculate_average` și testul ei, iar pasul 6 îl faci pe scurt.
 
 ---
 
@@ -97,13 +97,11 @@ Rescrie `main()`:
 def main():
     number_of_students = read_int_in_range("How many students do you want to enter? ", 1, 100)
 
-    names = []
     scores = []
     for _ in range(number_of_students):
         print()
         name = input("Enter student's name: ")
         score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
-        names.append(name)
         scores.append(score)
         display_report(name, score, calculate_grade(score))
 ```
@@ -111,13 +109,13 @@ def main():
 Explică:
 
 - `range(number_of_students)` repetă corpul de atâtea ori; nu avem nevoie de contor, deci `_`. Aici știm numărul din start, de aceea `for` și nu `while`.
-- `names = []` și `scores = []` sunt create **înainte** de buclă; în buclă s-ar goli la fiecare tură.
-- `.append()` adaugă la sfârșit. Cele două liste sunt **paralele**: `scores[1]` aparține lui `names[1]`.
+- `scores = []` e creată **înainte** de buclă; în buclă s-ar goli la fiecare tură.
+- `.append()` adaugă la sfârșit; `scores[0]` e scorul primului student.
 - Aceeași funcție de citire, două utilizări.
 
-**Checkpoint:** rulează cu 2 studenți; la final pune temporar `print(names, scores)`. **Întreabă:** „Ce conține `scores[1]`?”
+**Checkpoint:** rulează cu 2 studenți; la final pune temporar `print(scores)`. **Întreabă:** „Ce conține `scores[1]`?”
 
-## Pasul 4 — Sumarul (10 min)
+## Pasul 4 — Sumarul (7 min)
 
 Deasupra lui `main()`:
 
@@ -127,32 +125,20 @@ def calculate_average(scores):
     for score in scores:
         total += score
     return total / len(scores)
-
-
-def find_highest(names, scores):
-    best = 0
-    for i in range(len(scores)):
-        if scores[i] > scores[best]:
-            best = i
-    return names[best], scores[best]
 ```
 
 La finalul lui `main()` (în afara buclei):
 
 ```python
-    best_name, best_score = find_highest(names, scores)
     print("\nSummary:")
     print(f"You processed {len(scores)} students.")
     print(f"Class Average Score: {calculate_average(scores):.1f}")
-    print(f"Highest score: {best_score} ({best_name})")
 ```
 
 Explică:
 
 - `calculate_average`: `total = 0` **înainte** de buclă, `+=` în buclă (sumă într-o buclă). Mai târziu poți arăta că `sum(scores)` face același lucru.
-- `find_highest`: ținem **indexul** celui mai bun; `range(len(scores))` ne dă indicii, iar aceiași indici funcționează pentru ambele liste paralele.
-- Funcția întoarce două valori (tuplu), despachetate în `best_name, best_score`.
-- Funcțiile **returnează**, nu afișează: de aceea le putem testa.
+- Funcția **returnează**, nu afișează: de aceea o putem testa.
 - `len(scores)` nu poate fi `0`: cerem cel puțin un student.
 - `:.1f` formatează cu o zecimală.
 
@@ -167,7 +153,7 @@ Regula: un test, rulezi, vezi că trece. În `tests.py`, înlocuiește placehold
 ```python
 import unittest
 
-from app import calculate_average, calculate_grade, find_highest
+from app import calculate_average, calculate_grade
 
 
 class TestCalculateGrade(unittest.TestCase):
@@ -186,13 +172,10 @@ class TestCalculateGrade(unittest.TestCase):
             calculate_grade(101)
 
 
-class TestListFunctions(unittest.TestCase):
+class TestCalculateAverage(unittest.TestCase):
     def test_average(self):
         self.assertEqual(calculate_average([85, 92, 78]), 85)
         self.assertEqual(calculate_average([70]), 70)
-
-    def test_find_highest(self):
-        self.assertEqual(find_highest(["Alice", "Bob", "Carol"], [85, 92, 78]), ("Bob", 92))
 ```
 
 Explică:
@@ -226,7 +209,7 @@ La proiect, **3 din 9 puncte** sunt pentru o modificare cerută pe loc, în 5 mi
 ## Transfer spre proiect (2 min)
 
 - Pre-test: un `for` pe cele 4 nume, cu `read_int_in_range(prompt, 1, 7)`. Post-test: **aceeași funcție**.
-- Datele pot sta în liste paralele (ca aici) sau în dicționare.
+- Datele pot sta în liste (ca aici) sau în dicționare.
 - Scrie fiecare funcție **și testul ei** înainte să treci la următoarea.
 - Calculele (schimbare, medii, `pos - neg`, interpretare) sunt funcții pure testate.
 

@@ -26,14 +26,6 @@ def calculate_average(scores):
     return total / len(scores)
 
 
-def find_highest(names, scores):
-    best = 0
-    for i in range(len(scores)):
-        if scores[i] > scores[best]:
-            best = i
-    return names[best], scores[best]
-
-
 def read_int_in_range(prompt, low, high):
     while True:
         try:
@@ -49,21 +41,17 @@ def read_int_in_range(prompt, low, high):
 def main():
     number_of_students = read_int_in_range("How many students do you want to enter? ", 1, 100)
 
-    names = []
     scores = []
     for _ in range(number_of_students):
         print()
         name = input("Enter student's name: ")
         score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
-        names.append(name)
         scores.append(score)
         display_report(name, score, calculate_grade(score))
 
-    best_name, best_score = find_highest(names, scores)
     print("\nSummary:")
     print(f"You processed {len(scores)} students.")
     print(f"Class Average Score: {calculate_average(scores):.1f}")
-    print(f"Highest score: {best_score} ({best_name})")
 
 
 if __name__ == "__main__":

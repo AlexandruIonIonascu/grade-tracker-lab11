@@ -20,19 +20,18 @@ Write the program in **`app.py`** and the unit tests in **`tests.py`**. Run with
 
 **3. Lists**
 
-- Store every name in a list `names` and every score in a list `scores` (`.append()`). The score at position `i` belongs to the name at position `i`.
+- Store every score in a list `scores` (`.append()`).
 
 **4. Final summary**
 
-After all students, display (using functions that take the lists as input):
+After all students, display (using a function that takes the list as input):
 
 - the total number of students processed,
-- the class average (`calculate_average(scores)`, using a `for` loop),
-- the highest score and who got it (`find_highest(names, scores)`, using a `for` loop over the indices).
+- the class average (`calculate_average(scores)`, using a `for` loop over the list).
 
 **5. Unit tests**
 
-Write tests in `tests.py` for the pure functions: `calculate_grade` (typical values, boundaries, `ValueError`), `calculate_average` and `find_highest`.
+Write tests in `tests.py` for the pure functions: `calculate_grade` (typical values, boundaries, `ValueError`) and `calculate_average`.
 
 ## Example output (valid input)
 
@@ -66,7 +65,6 @@ Grade: C
 Summary:
 You processed 3 students.
 Class Average Score: 85.0
-Highest score: 92 (Bob)
 ```
 
 ## Example output (invalid input)
@@ -97,5 +95,4 @@ Grade: A
 Summary:
 You processed 2 students.
 Class Average Score: 90.0
-Highest score: 95 (Bob)
 ```
