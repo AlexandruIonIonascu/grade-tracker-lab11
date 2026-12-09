@@ -2,11 +2,16 @@
 
 Hi all,
 
-For this week's lab you will extend last week's program (`calculate_grade` and `display_report`) so it processes several students, validates its input with exceptions, and stores the data in lists.
+For this week's lab you will write a grade tracker that processes several students, validates its input with exceptions, and stores the scores in a list.
 
 Write the program in **`app.py`** and the unit tests in **`tests.py`**. Run with `python app.py` and `python tests.py`.
 
 ## Task description
+
+**0. Grade and report (pure building blocks)**
+
+- `calculate_grade(score)` returns the letter grade: `90–100` A, `80–89` B, `70–79` C, `60–69` D, `0–59` F. It raises `ValueError` if the score is outside `0–100`.
+- `display_report(name, score, grade)` prints the grade report exactly as in the examples below.
 
 **1. Fixed number of students**
 

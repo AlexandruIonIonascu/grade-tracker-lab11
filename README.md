@@ -1,11 +1,11 @@
 # Lab 11 — Grade Tracker: ghid pentru instructor
 
-Construiești live, cu studenții, extensia programului de la Functions (`calculate_grade` + `display_report`): `for`, validare cu excepții, liste, teste. Aceeași structură ca proiectul final ([Evaluative Conditioning](https://github.com/AlexandruIonIonascu/EvaluativeConditioning)), la scară mică. Durată: **~45 de minute**.
+Construiești live, cu studenții, **de la zero**, pornind de la cerință: `calculate_grade`, `display_report`, apoi `for`, validare cu excepții, liste, teste. Aceeași structură ca proiectul final ([Evaluative Conditioning](https://github.com/AlexandruIonIonascu/EvaluativeConditioning)), la scară mică. Durată: **~50 de minute**.
 
 | Fișier | Rol |
 | --- | --- |
 | `EXERCISE.md` | Cerința pentru studenți (engleză). |
-| `app.py` | Punct de plecare: programul de la Functions, pentru **un** student. Aici scrii live. |
+| `app.py` | Schelet gol (doar `main()`), ca la proiect. **Aici scrii live.** |
 | `tests.py` | Schelet gol, pentru testele scrise live. |
 | `solution/` | Soluția completă (4 teste). Nu o proiecta. |
 
@@ -30,28 +30,57 @@ Spune explicit: în proiect nu întrebi „câți studenți?”, pentru că cele
 
 | Minute | Pas |
 | --- | --- |
-| 0–5 | **1** — punctul de plecare și ce lipsește |
-| 5–17 | **2** — validarea cu `try/except` |
-| 17–27 | **3** — `for` și liste |
-| 27–34 | **4** — sumar: media |
-| 34–42 | **5** — teste |
-| 42–47 | **6** — modificări live |
+| 0–10 | **1** — cerința și funcțiile de bază |
+| 10–22 | **2** — validarea cu `try/except` |
+| 22–32 | **3** — `for` și liste |
+| 32–39 | **4** — sumar: media |
+| 39–47 | **5** — teste |
+| 47–52 | **6** — modificări live |
 
-Metodă: înainte să scrii, întreabă „ce ar trebui să facă?”; înainte să rulezi, „ce credeți că afișează?”. Dacă ești în urmă, scrie doar `calculate_average` și testul ei, iar pasul 6 îl faci pe scurt.
+Metodă: înainte să scrii, întreabă „ce ar trebui să facă?”; înainte să rulezi, „ce credeți că afișează?”. Dacă ești în urmă, scrie testele doar pentru `calculate_grade` și `calculate_average`, iar pasul 6 îl faci pe scurt.
 
 ---
 
-## Pasul 1 — Punctul de plecare (5 min)
+## Pasul 1 — Cerința și funcțiile de bază (10 min)
 
-Rulează `python app.py` cu un student. Apoi tastează `abc` la scor: crash cu `ValueError`. Arată și un singur student, deși cerința cere mai mulți.
+Proiectează `EXERCISE.md` și citiți-o împreună. Pe tablă, lista de construit: **(0)** notă + raport, **(1)** câți studenți, **(2)** scor invalid fără crash, **(3)** liste, **(4)** sumar, **(5)** teste. `app.py` e gol: scrii totul în fața lor.
 
-Pe tablă, lista de lucruri noi: **(1)** cât de mulți studenți, **(2)** scor invalid fără crash, **(3)** liste, **(4)** sumar, **(5)** teste.
+Începem cu cele două funcții de bază, deasupra lui `main()`:
 
-**Întreabă:** „Ce exact poate merge prost la `int(input(...))`?” (text care nu e număr → `ValueError`; număr bun, dar în afara lui `0–100` → nu e eroare Python, e regulă a noastră.)
+```python
+def calculate_grade(score):
+    if score < 0 or score > 100:
+        raise ValueError("Score must be between 0 and 100.")
+    if score >= 90:
+        return "A"
+    if score >= 80:
+        return "B"
+    if score >= 70:
+        return "C"
+    if score >= 60:
+        return "D"
+    return "F"
+
+
+def display_report(name, score, grade):
+    print("\nGrade Report:")
+    print(f"Name: {name}")
+    print(f"Score: {score}")
+    print(f"Grade: {grade}")
+```
+
+Explică:
+
+- `calculate_grade` **returnează**, `display_report` **afișează**; prima o putem testa, a doua doar o citim pe ecran.
+- Intervalul se verifică **primul** (`raise`), altfel `-5` ar primi `F`. Pragurile se verifică descrescător: primul `if` care se potrivește returnează.
+
+Verifică temporar în `main()`: `display_report("Alice", 85, calculate_grade(85))`. **Întreabă:** „Ce se afișează pentru `calculate_grade(90)`? Dar pentru 89?” Apoi șterge linia de test.
+
+**Întreabă:** „Ce poate merge prost când citim scorul cu `int(input(...))`?” (text care nu e număr → `ValueError`; număr bun, dar în afara lui `0–100` → nu e eroare Python, e regula noastră.) Asta e pasul următor.
 
 ## Pasul 2 — Validarea (12 min)
 
-Scrie întâi funcția, apoi o folosești. Deasupra lui `main()`:
+Scrie funcția deasupra lui `main()`:
 
 ```python
 def read_int_in_range(prompt, low, high):
@@ -81,17 +110,11 @@ Explică:
 - `while True` + `return`: `return` e singura ieșire din buclă.
 - `low` și `high` sunt parametri, deci o folosim și pentru numărul de studenți (`1–100`); aceeași funcție va citi `1–7` în proiect.
 
-În `main()` înlocuiește linia cu `int(input(...))`:
-
-```python
-score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
-```
-
-Testează: `abc`, `110`, `-1`, `100`, `0`.
+Verifică temporar în `main()`: `print(read_int_in_range("Score: ", 0, 100))` și tastează `abc`, `110`, `-1`, `100`, `0`. Apoi șterge linia; o folosim în pasul următor.
 
 ## Pasul 3 — `for` și liste (10 min)
 
-Rescrie `main()`:
+Scrie `main()` (înlocuiește conținutul de test):
 
 ```python
 def main():
