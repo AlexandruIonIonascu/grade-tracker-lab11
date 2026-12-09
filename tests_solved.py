@@ -1,6 +1,6 @@
 import unittest
 
-from app import calculate_average, calculate_grade
+from app_solved import calculate_average, calculate_grade
 
 
 class TestCalculateGrade(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Lab 11 — Grade Tracker: ghid pas cu pas
 
-Cerința: `EXERCISE.md`. Scrii aplicația live în `app.py` și testele în `tests.py`; soluția completă e în `solution/`.
+Cerința: `EXERCISE.md`. Scrii aplicația live în `app.py` și testele în `tests.py`; soluția completă e în `app_solved.py` și `tests_solved.py`.
 
 ## Pasul 1 — Cerința și funcțiile de bază
 
