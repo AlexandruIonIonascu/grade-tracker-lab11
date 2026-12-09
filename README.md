@@ -1,112 +1,108 @@
-# Ghid — Grade Tracker (for, liste, excepții)
+# Lab 11 — Grade Tracker: ghid pas cu pas
 
-Cerința: `EXERCISE.md`. Se scrie în `app.py` (gol), testele în `tests.py`.
-Soluția completă: `app_solved.py` și `tests_solved.py`.
+Cerința: `EXERCISE.md`. Scrii aplicația live în `app.py` și testele în `tests.py`; soluția completă e în `app_solved.py` și `tests_solved.py`.
 
-## Pasul 1 — `calculate_grade` și `display_grade_report`
+## Pasul 1 — Cerința și funcțiile de bază
+
+Citiți împreună `EXERCISE.md`. `app.py` e gol: scrii totul în fața lor.
+
+Începem cu cele două funcții de bază, deasupra lui `main()`:
 
 ```python
 def calculate_grade(score):
-    if score < 60:
-        return "F"
-    elif score < 70:
-        return "D"
-    elif score < 80:
-        return "C"
-    elif score < 90:
-        return "B"
-    else:
+    if score < 0 or score > 100:
+        raise ValueError("Score must be between 0 and 100.")
+    if score >= 90:
         return "A"
+    if score >= 80:
+        return "B"
+    if score >= 70:
+        return "C"
+    if score >= 60:
+        return "D"
+    return "F"
 
 
-def display_grade_report(name, score, grade):
+def display_report(name, score, grade):
     print("\nGrade Report:")
     print(f"Name: {name}")
     print(f"Score: {score}")
     print(f"Grade: {grade}")
 ```
 
-**De explicat**
-- `calculate_grade` doar **returnează** (nu afișează) → se poate testa. `display_grade_report` doar **afișează**.
-- Verificăm de jos în sus: `elif` se execută doar dacă condiția de dinainte a fost falsă, deci `< 70` înseamnă de fapt `60–69`.
+Explică:
 
-## Pasul 2 — Numele și scorul (excepții)
+- `calculate_grade` **returnează**, `display_report` **afișează**; prima o putem testa, a doua doar o citim pe ecran.
+- Intervalul se verifică **primul** (`raise`), altfel `-5` ar primi `F`. Pragurile se verifică descrescător: primul `if` care se potrivește returnează.
+
+Verifică temporar în `main()`: `display_report("Alice", 85, calculate_grade(85))`. **Întreabă:** „Ce se afișează pentru `calculate_grade(90)`? Dar pentru 89?” Apoi șterge linia de test.
+
+**Întreabă:** „Ce poate merge prost când citim scorul cu `int(input(...))`?” (text care nu e număr → `ValueError`; număr bun, dar în afara lui `0–100` → nu e eroare Python, e regula noastră.) Asta e pasul următor.
+
+## Pasul 2 — Validarea
+
+Scrie funcția deasupra lui `main()`:
 
 ```python
-def get_student_name():
-    return input("\nEnter student's name: ")
-
-
-def get_student_score(student_name):
+def read_int_in_range(prompt, low, high):
     while True:
         try:
-            student_score = int(input(f"Enter {student_name}'s score: "))
+            value = int(input(prompt))
         except ValueError:
-            print("Invalid input! Please enter a valid number.")
-            continue
-        if student_score >= 0 and student_score <= 100:
-            return student_score
-        print("Invalid score! Please enter a number between 0 and 100.")
+            print("Invalid input! Please enter a valid whole number.")
+        else:
+            if low <= value <= high:
+                return value
+            print(f"Invalid number! Please enter a number between {low} and {high}.")
 ```
 
-**De explicat**
-- `int("eighty-five")` aruncă `ValueError`. Programul s-ar opri, așa că punem `int(...)` într-un `try` și prindem eroarea cu `except ValueError`.
-- Prindem doar `ValueError`, nu orice excepție (altfel ascundem și bug-uri reale).
-- `while True` repetă până când ajungem la `return`. `continue` sare la următoarea încercare.
-- Sunt două feluri de input greșit: nu e număr (excepție) și număr în afara 0–100 (verificare cu `if`).
+Cere-le să urmărească pe hârtie intrările `eighty-five`, `110`, `85` pentru `read_int_in_range("Score: ", 0, 100)`:
 
-## Pasul 3 — Numărul de studenți
+| Intrare | Ce se întâmplă |
+| --- | --- |
+| `eighty-five` | `int` ridică `ValueError` → `except` → mesaj, bucla reia |
+| `110` | `int` reușește → `else`; în afara intervalului → mesaj, bucla reia |
+| `85` | `int` reușește → `else`; în interval → `return 85` |
 
-```python
-def get_number_of_students():
-    while True:
-        try:
-            number_of_students = int(input("How many students do you want to enter? "))
-        except ValueError:
-            print("Invalid input! Please enter a valid number.")
-            continue
-        if number_of_students > 0:
-            return number_of_students
-        print("Invalid number! Please enter at least 1 student.")
-```
+Explică:
 
-**De explicat**
-- Același tipar ca la scor. Cerem cel puțin 1 student, altfel media ar împărți la 0.
+- `try` conține doar linia care poate eșua; `except ValueError` prinde doar eroarea așteptată.
+- `else` rulează **doar dacă `try` a reușit**; verificarea intervalului e logică de succes.
+- `while True` + `return`: `return` e singura ieșire din buclă.
+- `low` și `high` sunt parametri, deci o folosim și pentru numărul de studenți (`1–100`).
 
-## Pasul 4 — Datele unui student
+Verifică temporar în `main()`: `print(read_int_in_range("Score: ", 0, 100))` și tastează `abc`, `110`, `-1`, `100`, `0`. Apoi șterge linia; o folosim în pasul următor.
+
+## Pasul 3 — `for` și liste
+
+Scrie `main()` (înlocuiește conținutul de test):
 
 ```python
-def get_student_data():
-    name = get_student_name()
-    score = get_student_score(name)
-    return name, score
-```
+def main():
+    number_of_students = read_int_in_range("How many students do you want to enter? ", 1, 100)
 
-**De explicat**
-- O funcție poate returna mai multe valori (de fapt un tuplu), iar la apel le despachetăm: `name, score = get_student_data()`.
-
-## Pasul 5 — Bucla `for` și lista
-
-```python
-def process_students():
-    number_of_students = get_number_of_students()
     scores = []
     for _ in range(number_of_students):
-        student_name, student_score = get_student_data()
-        student_grade = calculate_grade(student_score)
-        display_grade_report(student_name, student_score, student_grade)
-        scores.append(student_score)
-    return scores
+        print()
+        name = input("Enter student's name: ")
+        score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
+        scores.append(score)
+        display_report(name, score, calculate_grade(score))
 ```
 
-**De explicat — liste**
-- O listă păstrează mai multe valori într-o singură variabilă: `[85, 92, 78]`.
-- `scores = []` creează o listă goală. O creăm **înainte** de buclă; dacă am crea-o în buclă, s-ar goli la fiecare student.
-- `.append(x)` adaugă `x` la sfârșit. Elementele se numără de la 0: `scores[0]` e primul.
-- `len(scores)` este numărul de elemente. Nu mai trebuie să ținem un contor separat: numărul de studenți procesați e `len(scores)`.
-- `for _ in range(n)` repetă de `n` ori. `_` înseamnă că nu ne trebuie valoarea contorului.
+Explică:
 
-## Pasul 6 — Media și `main`
+- `range(number_of_students)` repetă corpul de atâtea ori; nu avem nevoie de contor, deci `_`. Aici știm numărul din start, de aceea `for` și nu `while`.
+- O **listă** păstrează mai multe valori într-o singură variabilă, în ordinea adăugării. Indexarea începe de la `0`: `scores[0]` e primul scor, `scores[1]` al doilea; `len(scores)` e numărul de elemente.
+- `scores = []` creează o listă goală **înainte** de buclă; în buclă s-ar goli la fiecare tură.
+- `.append(score)` adaugă la sfârșit.
+- Aceeași funcție de citire, două utilizări.
+
+**Checkpoint:** rulează cu 2 studenți; la final pune temporar `print(scores)`. **Întreabă:** „Ce conține `scores[1]`?”
+
+## Pasul 4 — Sumarul
+
+Deasupra lui `main()`:
 
 ```python
 def calculate_average(scores):
@@ -116,36 +112,63 @@ def calculate_average(scores):
     return total / len(scores)
 ```
 
+La finalul lui `main()` (în afara buclei):
+
 ```python
-def main():
-    scores = process_students()
     print("\nSummary:")
     print(f"You processed {len(scores)} students.")
     print(f"Class Average Score: {calculate_average(scores):.1f}")
-
-
-if __name__ == "__main__":
-    main()
 ```
 
-**De explicat**
-- `for score in scores` parcurge direct elementele listei. Este varianta pentru liste, spre deosebire de `range(...)` când vrem doar să repetăm.
-- `total` pornește de la 0 și acumulează. (Există și `sum(scores)`, dar întâi o scriem de mână.)
-- `/` dă mereu `float`, de aceea afișăm `85.0`. `:.1f` formatează cu o zecimală.
-- `if __name__ == "__main__":` rulează `main()` doar când pornim fișierul direct, nu când este importat (necesar pentru teste).
+Explică:
 
-## Pasul 7 — Teste
+- `calculate_average`: `total = 0` **înainte** de buclă, `+=` în buclă (sumă într-o buclă). Mai târziu poți arăta că `sum(scores)` face același lucru.
+- Funcția **returnează**, nu afișează: de aceea o putem testa.
+- `len(scores)` nu poate fi `0`: cerem cel puțin un student.
+- `:.1f` formatează cu o zecimală.
 
-În `tests.py` se testează doar funcțiile pure: `calculate_grade` (valori tipice și limitele 59/60, 69/70, 79/80, 89/90) și `calculate_average` (`[85, 92, 78]` → `85`, `[85, 95]` → `90`).
+**Întreabă:** „De ce `total = 0` nu poate fi în buclă?”
+
+Rulează exemplul din cerință: Alice 85, Bob 92, Carol 78 → `85.0`, cel mai mare `92 (Bob)`.
+
+## Pasul 5 — Teste
+
+Regula: un test, rulezi, vezi că trece. În `tests.py`, înlocuiește placeholder-ul:
 
 ```python
 import unittest
 
 from app import calculate_average, calculate_grade
+
+
+class TestCalculateGrade(unittest.TestCase):
+    def test_typical_scores(self):
+        self.assertEqual(calculate_grade(95), "A")
+        self.assertEqual(calculate_grade(85), "B")
+        self.assertEqual(calculate_grade(30), "F")
+
+    def test_boundaries(self):
+        self.assertEqual(calculate_grade(90), "A")
+        self.assertEqual(calculate_grade(89), "B")
+        self.assertEqual(calculate_grade(59), "F")
+
+    def test_invalid_scores_raise_value_error(self):
+        with self.assertRaises(ValueError):
+            calculate_grade(101)
+
+
+class TestCalculateAverage(unittest.TestCase):
+    def test_average(self):
+        self.assertEqual(calculate_average([85, 92, 78]), 85)
+        self.assertEqual(calculate_average([70]), 70)
 ```
 
-Rulare: `python tests.py`
+Explică:
 
-**De explicat**
-- Funcțiile cu `input`/`print` nu se testează ușor; de aceea logica (nota, media) este separată în funcții pure.
-- Testăm limitele, pentru că acolo apar greșelile (`<` vs `<=`).
+- `assertEqual(valoare_reală, valoare_așteptată)`; `assertRaises` verifică că funcția ridică eroarea.
+- Frontierele (`90`/`89`, `59`) sunt locul unde apar greșelile `>` vs `>=`.
+- Testăm **funcții pure**; `main()` și `read_int_in_range` cer input și nu se testează direct.
+
+**Demonstrație (30 s):** schimbă `>= 90` în `> 90`; testul de frontieră pică. Readu codul.
+
+**Întreabă:** „De ce nu putem scrie un test simplu pentru `main()`?” (cere tastatură și afișează.)
