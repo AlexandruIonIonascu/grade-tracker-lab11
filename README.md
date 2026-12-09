@@ -1,205 +1,163 @@
-# Grade Tracker — ghid pentru demonstrația live
+# Lab 11 — Grade Tracker: de la temă la proiect
 
-Ghid pentru rezolvarea împreună a exercițiului 12 din [Loops Lab](https://github.com/AlexandruIonIonascu/Loops_lab_2026), extins cu tratarea inputului invalid și teste unitare. Scopul nu este să dictezi soluția, ci să o construiești incremental, oprindu-te la momentele de mai jos pentru ca studenții să explice ce urmează și de ce.
+Un walkthrough al temei 12 din [Loops Lab](https://github.com/AlexandruIonIonascu/Loops_lab_2026), extins cu scoruri inițiale/finale, grupuri, validarea inputului și teste. Este **un exercițiu de antrenament**, nu o soluție pentru [proiectul de Evaluative Conditioning](https://github.com/AlexandruIonIonascu/EvaluativeConditioning).
 
 ## Fișiere
 
-- `cerinta.py` — cerința exercițiului și extensiile opționale.
-- `grade_tracker.py` — soluția completă, pentru referință; rulează cu `python grade_tracker.py`.
-- `test_grade_tracker.py` — scheletul testelor, de completat pas cu pas în timpul demonstrației. Inițial, testele sunt marcate explicit ca omise; înlocuiește fiecare `skipTest` cu aserțiunile cerute.
+- `cerinta.py` — cerința completă și un exemplu de calcul.
+- `grade_tracker.py` — soluția completă pentru referință; rulează cu `python grade_tracker.py`.
+- `test_grade_tracker.py` — scheletul testelor de completat live. La început, toate testele sunt **omise**; înlocuiește fiecare `skipTest` cu aserțiuni.
+- `README.md` — ghidul prezentării; include și soluții, deci nu îl proiecta integral de la început.
 
-Soluția completă și exemplul de teste din acest README sunt vizibile în repo-ul public. Dacă vrei să nu le arăți înainte de demonstrație, folosește o copie separată sau lucrează într-un fișier gol și deschide referința doar când ai nevoie.
+Repo-ul este public, deci studenții pot vedea soluția. Pentru demonstrație, pornește într-o copie sau într-un fișier gol și construiește soluția treptat. Dacă folosești alt nume pentru fișierul live, modifică importul din `test_grade_tracker.py` în consecință.
 
-## Rezultatul urmărit
+## Legătura cu proiectul
 
-La final, studenții ar trebui să poată explica și modifica un program care:
-
-- calculează nota pentru scoruri de la 0 la 100;
-- procesează mai mulți studenți într-un `while`;
-- respinge inputul care nu este număr întreg și scorurile în afara intervalului;
-- raportează numărul de studenți și media clasei;
-- testează separat funcția de calcul al notei cu `unittest`.
-
-Păstrează numele `calculate_grade(score)` din tema de la Functions/Loops. `grade_student(score)` din exercițiul opțional de unit testing face același rol; nu folosi ambele nume în aceeași demonstrație.
-
-## Plan pentru un lab de 90 de minute
-
-| Timp | Activitate |
+| Exercițiu | Proiect |
 | --- | --- |
-| 0–15 min | Încheierea exercițiilor de `unittest` și discutarea aserțiunilor folosite |
-| 15–22 min | Discuție scurtă despre proiect: cerințe, funcții pure și ce ar putea testa |
-| 22–27 min | Recitirea cerinței 12; studenții prezic pașii și datele de care au nevoie |
-| 27–65 min | Rezolvare incrementală: funcții, buclă, acumulare, validare și excepții |
-| 65–82 min | Scrierea și rularea testelor pentru `calculate_grade` |
-| 82–90 min | Test manual complet, întrebări și recapitularea conceptelor |
+| Studenți și grupuri A/B | Nume CS și condiții pozitivă/negativă |
+| Scor inițial și final 0–100 | Pre-test și post-test 1–7 |
+| Schimbare `final - inițial` | Schimbare `post - pre` |
+| Media schimbărilor în A și B; diferența A − B | Media schimbărilor pe condiții; efectul EC pozitiv − negativ |
+| Interpretarea diferenței și unit tests | Funcție pură pentru interpretarea efectului și unit tests |
+| `while`, `try/except`, listă de dicționare | Aceleași instrumente pot fi folosite pentru validare și organizarea datelor |
 
-Dacă partea de `unittest` durează mai mult, scurtează conversația despre proiect, nu grăbi pașii de programare. Listele și validarea strictă a răspunsului `yes/no` sunt extensii opționale.
+Diferențe importante: aici introducem un număr variabil de studenți, câte unul cu ambele scoruri; proiectul cere **patru nume fixe**, pre-test pentru toate, opt perechi fixe CS–US cu pauze, apoi post-test pentru toate. În proiect dicționarele sunt recomandate, dar **opționale**. Pragurile de interpretare din acest exercițiu (5 și 10) sunt inventate pentru demonstrație; proiectul are alte praguri (0.5 și 2.0). Nu trage concluzii științifice din comparația A/B.
 
-## Înainte de lab
+## Plan orientativ: 90 de minute
 
-- Deschide cerința `Part3_Homework/12_homework.py` și tema anterioară cu `calculate_grade`.
-- Deschide `cerinta.py`. Folosește `grade_tracker.py` ca referință, iar pentru scrierea live pornește de la un fișier gol separat sau de la un schelet minimal.
-- Deschide `test_grade_tracker.py`: vei înlocui treptat fiecare `skipTest` cu teste. Asigură-te că fișierul importat de teste conține soluția construită live sau soluția de referință.
-- Cere studenților să ruleze exemplele pe măsură ce construiți programul. Păstrează un exemplu de verificare: Alice — 85, Bob — 92; media trebuie să fie `88.5`.
+| Minute | Activitate |
+| --- | --- |
+| 0–15 | Termină exercițiile de `unittest`. |
+| 15–22 | Discută cerințele proiectului și asemănările cu exercițiul. |
+| 22–30 | Citește cerința; cere studenților să calculeze exemplul pe hârtie. |
+| 30–68 | Construiește treptat reprezentarea datelor, validarea, calculele și raportul. |
+| 68–83 | Completează testele pentru funcțiile pure. |
+| 83–90 | Rulează un scenariu complet și discută transferul spre proiect. |
 
-## Demonstrația pas cu pas
+Este un plan ambițios: dacă timpul se scurtează, construiește mai întâi un student, `calculate_change`, `read_score` și un test, apoi folosește soluția pentru a explica pe scurt restul. Media pe grup și diferența rămân cerințe ale exercițiului, dar pot fi continuate ulterior.
 
-### 1. Reconstruiește funcția de notare — oprește-te aici prima dată
+## Pregătire
 
-Întreabă: „Ce valori dau A, B, C, D și F? Ce scoruri sunt la limite? Ce ar trebui să se întâmple cu `-1` sau `101`?” Lasă studenții să amintească funcția din tema anterioară înainte să scrii codul.
+Deschide cerința și un fișier gol pentru lucru live. Ține soluția de referință la îndemână și deschide scheletul testelor doar la pasul de testare. Întreabă înainte de fiecare secțiune ce cod ar trebui scris, apoi cere-le să anticipeze rezultatul înainte să îl rulezi.
+
+### Pasul 1 — Înțelegem datele (pauză de gândire)
+
+Cere-le să calculeze pentru Alice (A, 60 → 70) și Bob (B, 80 → 75): schimbările sunt `+10` și `-5`, media scorurilor finale `72.50`, mediile de schimbare `+10.00` și `-5.00`, iar diferența A − B este `+15.00`.
+
+**Întreabă:** „De ce diferența este 15, nu 5?” și „Ce ar trebui afișat dacă nu există niciun student în B?” Explică faptul că un rezultat indisponibil nu este același lucru cu media zero.
+
+Arată o posibilă reprezentare:
 
 ```python
-def calculate_grade(score):
-    if score < 0 or score > 100:
-        raise ValueError("Score must be between 0 and 100.")
-    if score >= 90:
-        return "A"
-    if score >= 80:
-        return "B"
-    if score >= 70:
-        return "C"
-    if score >= 60:
-        return "D"
-    return "F"
+students = [
+    {"name": "Alice", "group": "A", "before": 60, "after": 70},
+    {"name": "Bob", "group": "B", "before": 80, "after": 75},
+]
 ```
 
-**Explică:** verificarea intervalului se face prima; apoi pragurile sunt evaluate descrescător. Funcția primește o valoare și întoarce o notă — nu citește input și nu afișează rezultate, deci este ușor de testat. `raise ValueError` exprimă faptul că un scor în afara intervalului nu este valid.
+**Oprește-te:** explică lista, dicționarul, cheile și accesul `students[0]["before"]`. O listă de dicționare grupează valorile asociate fiecărui student; nu este singura reprezentare posibilă în proiect.
 
-**Întrebări de verificare:** Ce întoarce `calculate_grade(90)`? Dar `calculate_grade(89)`? De ce `score >= 90` este înainte de `score >= 80`?
+### Pasul 2 — Funcții pure: note și schimbare
 
-### 2. Adaugă raportul unui student
-
-Cere-le să identifice datele de care are nevoie raportul și ce trebuie să facă funcția cu ele. Apoi adaugă:
+Scrie `calculate_grade(score)` din `grade_tracker.py`: verifică intervalul cu `raise ValueError`, apoi verifică pragurile descrescător și returnează nota. Scrie și:
 
 ```python
-def display_report(name, score, grade):
-    print("\nGrade Report:")
-    print(f"Name: {name}")
-    print(f"Score: {score}")
-    print(f"Grade: {grade}")
+def calculate_change(before, after):
+    return after - before
 ```
 
-**Explică:** funcția primește valorile ca parametri; nu recalculează nota și nu cere input. Separarea face fiecare funcție responsabilă pentru un singur lucru.
+**Întreabă:** „Ce se întoarce pentru 90, 89 și -1? Dar pentru `calculate_change(80, 75)`?” Explică diferența dintre `return`, `print` și `raise`. Funcțiile nu cer input și nu afișează, așa că pot fi testate direct.
 
-### 3. Construiește bucla pentru mai mulți studenți
+### Pasul 3 — Validarea și reutilizarea inputului
 
-Înainte de cod, întreabă: „Ce valori trebuie păstrate de la un student la următorul?” Scrie inițializările **înainte** de buclă și discută de ce sunt acolo.
-
-```python
-def main():
-    number_of_students = 0
-    sum_of_scores = 0
-
-    while True:
-        name = input("Please enter the student's name: ")
-        score = get_score(name)
-        grade = calculate_grade(score)
-        display_report(name, score, grade)
-
-        number_of_students += 1
-        sum_of_scores += score
-
-        answer = input("Would you like to enter another student? (yes/no): ").lower()
-        if answer == "no":
-            break
-
-    print(f"\nYou processed {number_of_students} students.")
-    print(f"Class average score: {sum_of_scores / number_of_students}")
-```
-
-**Oprește-te după primul student:** roagă-i să urmărească valorile lui `number_of_students` și `sum_of_scores`. Întreabă ce se strică dacă actualizările se mută în afara buclei sau dacă variabilele sunt inițializate în interior.
-
-**Explică:** `while True` continuă până când `break` este executat; `.lower()` face ca `NO` și `No` să fie tratate ca `no`. Cerința obligatorie cere oprirea la `no`; verificarea și reîntrebarea pentru răspunsuri în afara `yes/no` sunt bonus, nu blocați demonstrația pe asta.
-
-### 4. Adaugă validarea inputului și excepțiile
-
-Întreabă: „Ce se întâmplă dacă utilizatorul scrie `eighty` în `int(input(...))`? Este același lucru cu introducerea lui `120`?” Evidențiază diferența: primul eșuează la conversie; al doilea este un întreg, dar e în afara intervalului.
-
-Adaugă funcția de mai jos înainte de `main()`:
+Scrie funcția de citire a unui scor:
 
 ```python
-def get_score(name):
+def read_score(prompt):
     while True:
         try:
-            score = int(input(f"Please enter {name}'s score (0-100): "))
-            calculate_grade(score)
+            score = int(input(prompt))
+            if score < 0 or score > 100:
+                raise ValueError("Score must be between 0 and 100.")
         except ValueError:
             print("Please enter a whole-number score between 0 and 100.")
         else:
             return score
 ```
 
-**Explică și oprește-te:**
+**Oprește-te:** urmărește ce se întâmplă cu `abc`, `120`, apoi `70`. `int` poate ridica `ValueError`; verificarea intervalului ridică aceeași excepție pentru un număr invalid; `except` informează și reia bucla; `else` returnează doar scorul valid. Aceeași funcție primește prompturi diferite pentru scorul inițial și final.
 
-- `try` cuprinde conversia și validarea; fiecare poate ridica `ValueError`.
-- `except` afișează mesajul și bucla reîncearcă inputul.
-- `else` rulează numai dacă nu s-a produs excepție; `return` încheie funcția când scorul e valid.
-- `calculate_grade(score)` este apelată aici pentru a reutiliza regula de validare. Nota este calculată din nou în `main()` pentru raport; întreabă dacă observă această repetare și discută că, pentru un program mai mare, am putea returna nota împreună cu scorul.
+Adaugă `read_group()` și `read_continue()` din soluția de referință. Arată normalizarea cu `strip()`, `upper()` sau `lower()` și bucla care reîntreabă la valori invalide. În proiect, aceeași idee se aplică intervalului 1–7; pauza de Enter dintre perechi nu are nevoie de conversie numerică.
 
-**Testează manual după pasul 5:** introdu `abc`, apoi `120`, apoi `92`. Nu trece la teste automate până nu pot explica de ce primele două valori reiau bucla.
+### Pasul 4 — Colectarea în buclă
 
-### 5. Leagă programul de rularea testelor
-
-Pune apelul programului la finalul lui `grade_tracker.py`:
+Construiți împreună `collect_students()`:
 
 ```python
+def collect_students():
+    students = []
+    while True:
+        name = input("Student name: ")
+        group = read_group()
+        before = read_score("Initial score (0-100): ")
+        after = read_score("Final score (0-100): ")
+        students.append({"name": name, "group": group, "before": before, "after": after})
+        if not read_continue():
+            return students
+```
+
+**Oprește-te după primul student:** întreabă ce conține lista și de ce este creată înainte de buclă. Arată că se adaugă un dicționar la fiecare tură. Cel puțin un student este colectat înainte de oprire; în soluție asta permite calculul mediei finale fără împărțire la zero.
+
+### Pasul 5 — Medii pe grupuri și interpretare
+
+Scrie `mean_change(students, group)` împreună cu studenții: parcurge lista, adaugă schimbările studenților din grup într-o listă, iar dacă lista este goală întoarce `None`; altfel întoarce `sum(changes) / len(changes)`.
+
+```python
+def mean_change(students, group):
+    changes = []
+    for student in students:
+        if student["group"] == group:
+            changes.append(calculate_change(student["before"], student["after"]))
+    if not changes:
+        return None
+    return sum(changes) / len(changes)
+```
+
+**Întreabă:** „De ce nu calculăm media înainte să verificăm dacă lista este goală?” Apoi scrie `interpret_difference(difference)` folosind pragurile din cerință: `>= 10` Strong, `>= 5` Moderate, altfel Weak / None. **Oprește-te la limite:** cere rezultate pentru `4.99`, `5`, `9.99`, `10` și o diferență negativă.
+
+### Pasul 6 — Raport și legarea programului
+
+Construiește `display_results(students)` folosind funcțiile deja scrise. Parcurge fiecare student și afișează valorile inițială/finală, schimbarea și nota finală; apoi numărul de studenți, media scorurilor finale și mediile pe grup. Dacă una dintre mediile de grup este `None`, afișează că diferența nu este disponibilă; altfel calculează A − B și interpreteaz-o. Vezi soluția de referință pentru un exemplu complet de formatare.
+
+La final adaugă:
+
+```python
+def main():
+    students = collect_students()
+    display_results(students)
+
+
 if __name__ == "__main__":
     main()
 ```
 
-**Oprește-te:** explică faptul că testele vor importa `calculate_grade`. Fără această condiție, importul ar putea porni programul și bloca testele cerând input.
+**Oprește-te:** explică de ce `main()` nu trebuie să pornească atunci când testele importă funcțiile. Rulează exemplul Alice/Bob și apoi un scenariu cu un singur grup, ca să verifici mesajul de rezultat indisponibil.
 
-Rulează aplicația cu `python grade_tracker.py` și verifică exemplul cu două persoane. Apoi cere studenților un caz de input greșit și unul care verifică media.
+### Pasul 7 — Testele
 
-### 6. Scrie testele pentru funcția pură
+În `test_grade_tracker.py`, înlocuiți pe rând fiecare `skipTest`. Rulează după fiecare pas `python -m unittest -v`: urmărește numărul de teste rulate și cele încă omise.
 
-Cere mai întâi clasei să propună valori tipice, limitele fiecărei note și intrări invalide. Arată cum `subTest` indică exact scorul care a eșuat.
+1. Note tipice și limite: de exemplu `self.assertEqual(calculate_grade(90), "A")` și `self.assertEqual(calculate_grade(89), "B")`.
+2. Scoruri invalide: folosește `with self.assertRaises(ValueError):` pentru `-1` și `101`.
+3. Schimbare: verifică un rezultat pozitiv, unul negativ și zero.
+4. Medii: folosește cel puțin doi studenți în A și unul în B; verifică și `self.assertIsNone(mean_change(students, "C"))` pentru un grup absent.
+5. Interpretare: verifică sub 5, exact 5, sub 10, exact 10 și o valoare negativă.
 
-În `test_grade_tracker.py`, înlocuiește pe rând fiecare `skipTest` cu teste. Începe cu scorurile obișnuite, apoi completează limitele și cazurile invalide. Mai jos este un exemplu de rezolvare pentru ultimele două categorii; păstrează și testul pentru scorurile obișnuite din schelet.
+**Întreabă:** „De ce e mai simplu să testăm aceste funcții decât întregul program interactiv?” Explică aserțiunile și faptul că testele omise nu verifică încă nimic. La final, niciun test nu ar trebui să mai fie omis.
 
-```python
-import unittest
-from grade_tracker import calculate_grade
+## Verificare și încheiere
 
-
-class TestCalculateGrade(unittest.TestCase):
-    def test_grade_boundaries(self):
-        cases = [
-            (0, "F"), (59, "F"), (60, "D"), (69, "D"),
-            (70, "C"), (79, "C"), (80, "B"), (89, "B"),
-            (90, "A"), (100, "A"),
-        ]
-        for score, expected in cases:
-            with self.subTest(score=score):
-                self.assertEqual(calculate_grade(score), expected)
-
-    def test_scores_outside_range_raise_value_error(self):
-        for score in (-1, 101):
-            with self.subTest(score=score):
-                with self.assertRaises(ValueError):
-                    calculate_grade(score)
-
-
-if __name__ == "__main__":
-    unittest.main()
-```
-
-**Oprește-te și explică:** testele apelează direct funcția, fără `input()`; `assertEqual` verifică rezultatul, iar `assertRaises` verifică un comportament invalid așteptat. Testele pentru `get_score` ar necesita simularea inputului, deci nu le adăuga în această demonstrație introductivă.
-
-Rulează din directorul repo-ului:
-
-```bash
-python -m unittest -v
-```
-
-## Încheiere
-
-Cere unui student să explice, fără să citească din cod:
-
-1. De ce `number_of_students` este inițializat înainte de `while`?
-2. De ce `get_score` are nevoie de `while True`?
-3. Care este diferența dintre `except` și `else` aici?
-4. Ce testează `assertRaises(ValueError)`?
-5. Unde ai adăuga o listă de scoruri și un `for` pentru a calcula scorul maxim?
-
-Ca extensie dacă rămâne timp: stocați scorurile într-o listă, calculați media cu un `for` și găsiți nota maximă. Păstrați această parte separată de cerința obligatorie, ca să încheiați demonstrația cu bucla principală, validarea și testele funcționale clare.
+- Introdu `abc`, `-1`, `101` și apoi un scor valid; pentru grup și pentru continuare încearcă o valoare greșită înaintea uneia valide.
+- Verifică exemplul Alice/Bob și apoi un scenariu cu doar grupul A: aplicația trebuie să afișeze media A, dar să spună că media B și diferența sunt indisponibile.
+- Întreabă unde ar fi în proiect funcțiile pentru colectarea ratingurilor, calculul schimbării și interpretarea efectului. Reamintește ordinea fazelor și pragurile **proiectului**, nu ale exercițiului.
