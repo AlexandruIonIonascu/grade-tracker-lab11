@@ -1,28 +1,37 @@
-SESSIONS = [
-    {"topic": "Variables and data types", "activity": "Predict the output of 5 short snippets"},
-    {"topic": "Conditionals", "activity": "Fix a broken if/elif chain"},
-    {"topic": "Loops", "activity": "Trace a while loop on paper"},
-    {"topic": "Exceptions", "activity": "Make input() crash, then handle it"},
-]
+def calculate_grade(score):
+    if score < 0 or score > 100:
+        raise ValueError("Score must be between 0 and 100.")
+    if score >= 90:
+        return "A"
+    if score >= 80:
+        return "B"
+    if score >= 70:
+        return "C"
+    if score >= 60:
+        return "D"
+    return "F"
 
 
-def calculate_change(before, after):
-    return after - before
+def display_report(name, score, grade):
+    print("\nGrade Report:")
+    print(f"Name: {name}")
+    print(f"Score: {score}")
+    print(f"Grade: {grade}")
 
 
-def average_change(students):
+def calculate_average(scores):
     total = 0
-    for student in students:
-        total += calculate_change(student["before"], student["after"])
-    return total / len(students)
+    for score in scores:
+        total += score
+    return total / len(scores)
 
 
-def interpret_effect(average):
-    if average >= 10:
-        return "Strong"
-    if average >= 5:
-        return "Moderate"
-    return "Weak / None"
+def find_highest(names, scores):
+    best = 0
+    for i in range(len(scores)):
+        if scores[i] > scores[best]:
+            best = i
+    return names[best], scores[best]
 
 
 def read_int_in_range(prompt, low, high):
@@ -30,67 +39,31 @@ def read_int_in_range(prompt, low, high):
         try:
             value = int(input(prompt))
         except ValueError:
-            print("That is not a whole number. Try again.")
+            print("Invalid input! Please enter a valid whole number.")
         else:
             if low <= value <= high:
                 return value
-            print(f"The number must be between {low} and {high}. Try again.")
-
-
-def read_yes_no(prompt):
-    while True:
-        answer = input(prompt).strip().lower()
-        if answer in ("yes", "no"):
-            return answer == "yes"
-        print("Please type yes or no.")
-
-
-def collect_students():
-    print("--- Phase 1: Enrollment and initial scores ---")
-    students = []
-    while True:
-        name = input("Student name: ").strip()
-        before = read_int_in_range(f"Initial score for {name} (0-100): ", 0, 100)
-        students.append({"name": name, "before": before, "after": None})
-        if not read_yes_no("Add another student? (yes/no): "):
-            return students
-
-
-def run_tutoring_program():
-    print("\n--- Phase 2: Tutoring program ---")
-    for i in range(len(SESSIONS)):
-        session = SESSIONS[i]
-        print(f"Session {i + 1}/{len(SESSIONS)}: {session['topic']} --- {session['activity']}")
-        input("Press Enter when the session is finished...")
-        print()
-
-
-def collect_final_scores(students):
-    print("--- Phase 3: Final scores ---")
-    for student in students:
-        student["after"] = read_int_in_range(f"Final score for {student['name']} (0-100): ", 0, 100)
-
-
-def display_results(students):
-    print("\n=== Tutoring Program Results ===")
-    for student in students:
-        change = calculate_change(student["before"], student["after"])
-        print(
-            f"{student['name']}: Initial = {student['before']}, "
-            f"Final = {student['after']} | Change = {change:+}"
-        )
-
-    average = average_change(students)
-    print(f"\nStudents: {len(students)}")
-    print(f"Average change: {average:+.2f} -> {interpret_effect(average)}")
+            print(f"Invalid number! Please enter a number between {low} and {high}.")
 
 
 def main():
-    print("Starting Tutoring Program Grade Tracker...")
-    students = collect_students()
-    run_tutoring_program()
-    collect_final_scores(students)
-    display_results(students)
+    number_of_students = read_int_in_range("How many students do you want to enter? ", 1, 100)
+
+    names = []
+    scores = []
+    for _ in range(number_of_students):
+        print()
+        name = input("Enter student's name: ")
+        score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
+        names.append(name)
+        scores.append(score)
+        display_report(name, score, calculate_grade(score))
+
+    best_name, best_score = find_highest(names, scores)
+    print("\nSummary:")
+    print(f"You processed {len(scores)} students.")
+    print(f"Class Average Score: {calculate_average(scores):.1f}")
+    print(f"Highest score: {best_score} ({best_name})")
 
 
 if __name__ == "__main__":

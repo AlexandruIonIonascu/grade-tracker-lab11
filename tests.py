@@ -1,5 +1,5 @@
 # Live-coding file: write a test right after each pure function you add to app.py.
-# The finished reference version is in solution/tests.py.
+# The finished version is in solution/tests.py.
 import unittest
 
 # Example:

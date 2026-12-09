@@ -1,133 +1,101 @@
-# Tutoring Program Grade Tracker — Practice Exercise
+# Lab 11 — Grade Tracker: for loops, lists and exceptions
 
-This is a **practice exercise** that mirrors the structure of the end-of-semester project (Evaluative Conditioning): the same phases, the same reusable input helper, the same kind of pure functions and unit tests. The topic, data and thresholds are different on purpose. It is **not** a solution for the final project.
+Hi all,
 
-Write the application in **`app.py`** and the unit tests in **`tests.py`**. Run the program with `python app.py` and the tests with `python tests.py`.
+For this week's lab you will extend last week's program (`calculate_grade` and `display_report`) so it processes several students, validates its input with exceptions, and stores the data in lists.
 
----
+Write the program in **`app.py`** and the unit tests in **`tests.py`**. Run with `python app.py` and `python tests.py`.
 
-## Scenario
+## Task description
 
-A university runs a **tutoring program**. Each student takes a quiz before the program (**initial score**) and the same quiz after it (**final score**), both from `0` to `100`. Your program collects the scores, runs the (simulated) tutoring program, and reports how much the students improved on average.
+**1. Fixed number of students**
 
----
+- Ask the user how many students they want to enter (a whole number from `1` to `100`).
+- Use a `for` loop to process each student: ask for the name and the score, then display the grade report.
 
-## Requirements
+**2. Exception handling**
 
-### Fixed data
+- If the user enters a non-numeric value or a number outside the valid range, display an error message and ask again. Use `try/except ValueError` inside a `while` loop.
+- This applies to the scores (`0–100`) **and** to the number of students. Write **one reusable function** for both, e.g. `read_int_in_range(prompt, low, high)`.
 
-The tutoring program has **4 fixed sessions**, always shown in this order:
+**3. Lists**
 
-| # | Topic | Activity |
-|---|---|---|
-| 1 | Variables and data types | Predict the output of 5 short snippets |
-| 2 | Conditionals | Fix a broken if/elif chain |
-| 3 | Loops | Trace a while loop on paper |
-| 4 | Exceptions | Make input() crash, then handle it |
+- Store every name in a list `names` and every score in a list `scores` (`.append()`). The score at position `i` belongs to the name at position `i`.
 
-### Phases
+**4. Final summary**
 
-1. **Phase 1 — Enrollment and initial scores**
-   - For each student ask for the **name** and the **initial score** (`0–100`).
-   - After each student ask `Add another student? (yes/no):` and repeat with a `while` loop until the answer is `no`. Accept upper and lower case. At least one student is always entered.
-2. **Phase 2 — Tutoring program**
-   - Loop through the 4 sessions with a `for` loop and display each one, e.g. `Session 1/4: Variables and data types --- Predict the output of 5 short snippets`.
-   - After each session pause with `input("Press Enter when the session is finished...")`. You do not store what is typed here.
-3. **Phase 3 — Final scores**
-   - Ask for the **final score** (`0–100`) of every student entered in Phase 1, **reusing the same function** you wrote for the initial scores.
+After all students, display (using functions that take the lists as input):
 
-### Calculations
+- the total number of students processed,
+- the class average (`calculate_average(scores)`, using a `for` loop),
+- the highest score and who got it (`find_highest(names, scores)`, using a `for` loop over the indices).
 
-**Step 1 — Change per student**
+**5. Unit tests**
+
+Write tests in `tests.py` for the pure functions: `calculate_grade` (typical values, boundaries, `ValueError`), `calculate_average` and `find_highest`.
+
+## Example output (valid input)
 
 ```text
-change = final_score - initial_score
+How many students do you want to enter? 3
+
+Enter student's name: Alice
+Enter Alice's score: 85
+
+Grade Report:
+Name: Alice
+Score: 85
+Grade: B
+
+Enter student's name: Bob
+Enter Bob's score: 92
+
+Grade Report:
+Name: Bob
+Score: 92
+Grade: A
+
+Enter student's name: Carol
+Enter Carol's score: 78
+
+Grade Report:
+Name: Carol
+Score: 78
+Grade: C
+
+Summary:
+You processed 3 students.
+Class Average Score: 85.0
+Highest score: 92 (Bob)
 ```
 
-**Step 2 — Average change** (pure function)
+## Example output (invalid input)
 
 ```text
-average_change = sum of all changes / number of students
+How many students do you want to enter? 2
+
+Enter student's name: Alice
+Enter Alice's score: 110
+Invalid number! Please enter a number between 0 and 100.
+Enter Alice's score: eighty-five
+Invalid input! Please enter a valid whole number.
+Enter Alice's score: 85
+
+Grade Report:
+Name: Alice
+Score: 85
+Grade: B
+
+Enter student's name: Bob
+Enter Bob's score: 95
+
+Grade Report:
+Name: Bob
+Score: 95
+Grade: A
+
+Summary:
+You processed 2 students.
+Class Average Score: 90.0
+Highest score: 95 (Bob)
 ```
-
-**Step 3 — Interpretation** (pure function, **must be unit tested**)
-
-| `average_change` | Interpretation |
-|---|---|
-| `>= 10` | `Strong` |
-| `>= 5` and `< 10` | `Moderate` |
-| `< 5` | `Weak / None` |
-
-> The thresholds are invented for this exercise and have no scientific meaning. The final project uses different thresholds.
-
-### Output
-
-At the end display:
-
-- For each student: **name**, **initial** and **final** score, and **change** (with sign).
-- The **number of students**.
-- The **average change** and its **interpretation**.
-
-### Input validation
-
-- Scores must be whole numbers from `0` to `100`. For anything else show an error message and ask again.
-- Use **one reusable function** for all numeric input, e.g. `read_int_in_range(prompt, low, high)`, with `try/except ValueError` inside a `while` loop.
-- The `yes/no` question must also be asked again until the answer is valid.
-
-### Non-functional requirements
-
-- Modular code: pure calculation functions (no `input()` / `print()` inside), input helpers, one function per phase, and a `main()` that only coordinates the phases.
-- Unit tests in `tests.py` for every pure function: typical values and **boundary values**.
-
----
-
-## Example run
-
-```text
-Starting Tutoring Program Grade Tracker...
---- Phase 1: Enrollment and initial scores ---
-Student name: Alice
-Initial score for Alice (0-100): 60
-Add another student? (yes/no): yes
-Student name: Bob
-Initial score for Bob (0-100): abc
-That is not a whole number. Try again.
-Initial score for Bob (0-100): 70
-Add another student? (yes/no): no
-
---- Phase 2: Tutoring program ---
-Session 1/4: Variables and data types --- Predict the output of 5 short snippets
-Press Enter when the session is finished...
-
-Session 2/4: Conditionals --- Fix a broken if/elif chain
-Press Enter when the session is finished...
-
-Session 3/4: Loops --- Trace a while loop on paper
-Press Enter when the session is finished...
-
-Session 4/4: Exceptions --- Make input() crash, then handle it
-Press Enter when the session is finished...
-
---- Phase 3: Final scores ---
-Final score for Alice (0-100): 75
-Final score for Bob (0-100): 120
-The number must be between 0 and 100. Try again.
-Final score for Bob (0-100): 75
-
-=== Tutoring Program Results ===
-Alice: Initial = 60, Final = 75 | Change = +15
-Bob: Initial = 70, Final = 75 | Change = +5
-
-Students: 2
-Average change: +10.00 -> Strong
-```
-
-Calculation: the changes are `+15` and `+5`; the average is `(15 + 5) / 2 = 10`, which is `>= 10`, so `Strong`.
-
----
-
-## Optional extensions
-
-- Reject empty student names.
-- Show the student with the highest final score.
-- Show each student's final letter grade (`90+` A, `80–89` B, `70–79` C, `60–69` D, below `60` F) with a pure function that raises `ValueError` outside `0–100`.
