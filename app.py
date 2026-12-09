@@ -2,7 +2,7 @@
 # The finished reference version is in solution/app.py.
 
 
-# Define your data (groups and sessions) and your pure functions below this line
+# Define your data (sessions) and your pure functions below this line
 
 
 # Define the input helpers and the phase functions below this line
