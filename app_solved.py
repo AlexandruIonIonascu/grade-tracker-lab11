@@ -1,22 +1,14 @@
 def calculate_grade(score):
-    if score < 0 or score > 100:
-        raise ValueError("Score must be between 0 and 100.")
-    if score >= 90:
-        return "A"
-    if score >= 80:
-        return "B"
-    if score >= 70:
-        return "C"
-    if score >= 60:
+    if score < 60:
+        return "F"
+    elif score < 70:
         return "D"
-    return "F"
-
-
-def display_report(name, score, grade):
-    print("\nGrade Report:")
-    print(f"Name: {name}")
-    print(f"Score: {score}")
-    print(f"Grade: {grade}")
+    elif score < 80:
+        return "C"
+    elif score < 90:
+        return "B"
+    else:
+        return "A"
 
 
 def calculate_average(scores):
@@ -26,29 +18,60 @@ def calculate_average(scores):
     return total / len(scores)
 
 
-def read_int_in_range(prompt, low, high):
+def display_grade_report(name, score, grade):
+    print("\nGrade Report:")
+    print(f"Name: {name}")
+    print(f"Score: {score}")
+    print(f"Grade: {grade}")
+
+
+def get_student_name():
+    return input("\nEnter student's name: ")
+
+
+def get_student_score(student_name):
     while True:
         try:
-            value = int(input(prompt))
+            student_score = int(input(f"Enter {student_name}'s score: "))
         except ValueError:
-            print("Invalid input! Please enter a valid whole number.")
-        else:
-            if low <= value <= high:
-                return value
-            print(f"Invalid number! Please enter a number between {low} and {high}.")
+            print("Invalid input! Please enter a valid number.")
+            continue
+        if student_score >= 0 and student_score <= 100:
+            return student_score
+        print("Invalid score! Please enter a number between 0 and 100.")
+
+
+def get_student_data():
+    name = get_student_name()
+    score = get_student_score(name)
+    return name, score
+
+
+def get_number_of_students():
+    while True:
+        try:
+            number_of_students = int(input("How many students do you want to enter? "))
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+            continue
+        if number_of_students > 0:
+            return number_of_students
+        print("Invalid number! Please enter at least 1 student.")
+
+
+def process_students():
+    number_of_students = get_number_of_students()
+    scores = []
+    for _ in range(number_of_students):
+        student_name, student_score = get_student_data()
+        student_grade = calculate_grade(student_score)
+        display_grade_report(student_name, student_score, student_grade)
+        scores.append(student_score)
+    return scores
 
 
 def main():
-    number_of_students = read_int_in_range("How many students do you want to enter? ", 1, 100)
-
-    scores = []
-    for _ in range(number_of_students):
-        print()
-        name = input("Enter student's name: ")
-        score = read_int_in_range(f"Enter {name}'s score: ", 0, 100)
-        scores.append(score)
-        display_report(name, score, calculate_grade(score))
-
+    scores = process_students()
     print("\nSummary:")
     print(f"You processed {len(scores)} students.")
     print(f"Class Average Score: {calculate_average(scores):.1f}")
