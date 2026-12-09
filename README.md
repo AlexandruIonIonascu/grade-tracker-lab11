@@ -2,6 +2,14 @@
 
 Ghid pentru rezolvarea împreună a exercițiului 12 din [Loops Lab](https://github.com/AlexandruIonIonascu/Loops_lab_2026), extins cu tratarea inputului invalid și teste unitare. Scopul nu este să dictezi soluția, ci să o construiești incremental, oprindu-te la momentele de mai jos pentru ca studenții să explice ce urmează și de ce.
 
+## Fișiere
+
+- `cerinta.py` — cerința exercițiului și extensiile opționale.
+- `grade_tracker.py` — soluția completă, pentru referință; rulează cu `python grade_tracker.py`.
+- `test_grade_tracker.py` — scheletul testelor, de completat pas cu pas în timpul demonstrației. Inițial, testele sunt marcate explicit ca omise; înlocuiește fiecare `skipTest` cu aserțiunile cerute.
+
+Soluția completă și exemplul de teste din acest README sunt vizibile în repo-ul public. Dacă vrei să nu le arăți înainte de demonstrație, folosește o copie separată sau lucrează într-un fișier gol și deschide referința doar când ai nevoie.
+
 ## Rezultatul urmărit
 
 La final, studenții ar trebui să poată explica și modifica un program care:
@@ -30,8 +38,8 @@ Dacă partea de `unittest` durează mai mult, scurtează conversația despre pro
 ## Înainte de lab
 
 - Deschide cerința `Part3_Homework/12_homework.py` și tema anterioară cu `calculate_grade`.
-- Creează în editor un fișier gol `grade_tracker.py` și unul `test_grade_tracker.py`.
-- Începe cu editorul gol sau cu un schelet minimal; nu afișa tot codul final de la început.
+- Deschide `cerinta.py`. Folosește `grade_tracker.py` ca referință, iar pentru scrierea live pornește de la un fișier gol separat sau de la un schelet minimal.
+- Deschide `test_grade_tracker.py`: vei înlocui treptat fiecare `skipTest` cu teste. Asigură-te că fișierul importat de teste conține soluția construită live sau soluția de referință.
 - Cere studenților să ruleze exemplele pe măsură ce construiți programul. Păstrează un exemplu de verificare: Alice — 85, Bob — 92; media trebuie să fie `88.5`.
 
 ## Demonstrația pas cu pas
@@ -128,7 +136,7 @@ def get_score(name):
 - `else` rulează numai dacă nu s-a produs excepție; `return` încheie funcția când scorul e valid.
 - `calculate_grade(score)` este apelată aici pentru a reutiliza regula de validare. Nota este calculată din nou în `main()` pentru raport; întreabă dacă observă această repetare și discută că, pentru un program mai mare, am putea returna nota împreună cu scorul.
 
-**Testează manual acum:** introdu `abc`, apoi `120`, apoi `92`. Nu trece la teste automate până nu pot explica de ce primele două valori reiau bucla.
+**Testează manual după pasul 5:** introdu `abc`, apoi `120`, apoi `92`. Nu trece la teste automate până nu pot explica de ce primele două valori reiau bucla.
 
 ### 5. Leagă programul de rularea testelor
 
@@ -146,6 +154,8 @@ Rulează aplicația cu `python grade_tracker.py` și verifică exemplul cu două
 ### 6. Scrie testele pentru funcția pură
 
 Cere mai întâi clasei să propună valori tipice, limitele fiecărei note și intrări invalide. Arată cum `subTest` indică exact scorul care a eșuat.
+
+În `test_grade_tracker.py`, înlocuiește pe rând fiecare `skipTest` cu teste. Începe cu scorurile obișnuite, apoi completează limitele și cazurile invalide. Mai jos este un exemplu de rezolvare pentru ultimele două categorii; păstrează și testul pentru scorurile obișnuite din schelet.
 
 ```python
 import unittest
