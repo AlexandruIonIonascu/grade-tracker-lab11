@@ -1,42 +1,18 @@
-# Lab 11 — Grade Tracker: for loops, lists and exceptions
+# Lab 11 — Grade Tracker
 
 Hi all,
 
-For this week's lab you will write a grade tracker that processes several students, validates its input with exceptions, and stores the scores in a list.
+For this week's lab you will build a console application that helps a teacher grade a class.
 
-Write the program in **`app.py`** and the unit tests in **`tests.py`**. Run with `python app.py` and `python tests.py`.
+The program asks how many students will be entered (a whole number from 1 to 100). For each student it asks for a name and a score between 0 and 100, then shows a grade report with the letter grade: 90–100 A, 80–89 B, 70–79 C, 60–69 D, below 60 F.
 
-## Task description
+The user can make mistakes. If a value is not a number, or a score is outside 0–100, the program shows an error message and asks again, instead of crashing. The same goes for the number of students.
 
-**0. Grade and report (pure building blocks)**
+After the last student, the program shows how many students were processed and the class average.
 
-- `calculate_grade(score)` returns the letter grade: `90–100` A, `80–89` B, `70–79` C, `60–69` D, `0–59` F. It raises `ValueError` if the score is outside `0–100`.
-- `display_report(name, score, grade)` prints the grade report exactly as in the examples below.
+The program must also have unit tests for the parts of the logic that don't depend on user input.
 
-**1. Fixed number of students**
-
-- Ask the user how many students they want to enter (a whole number from `1` to `100`).
-- Use a `for` loop to process each student: ask for the name and the score, then display the grade report.
-
-**2. Exception handling**
-
-- If the user enters a non-numeric value or a number outside the valid range, display an error message and ask again. Use `try/except ValueError` inside a `while` loop.
-- This applies to the scores (`0–100`) **and** to the number of students. Write **one reusable function** for both, e.g. `read_int_in_range(prompt, low, high)`.
-
-**3. Lists**
-
-- Store every score in a list `scores` (`.append()`).
-
-**4. Final summary**
-
-After all students, display (using a function that takes the list as input):
-
-- the total number of students processed,
-- the class average (`calculate_average(scores)`, using a `for` loop over the list).
-
-**5. Unit tests**
-
-Write tests in `tests.py` for the pure functions: `calculate_grade` (typical values, boundaries, `ValueError`) and `calculate_average`.
+Write the program in **`app.py`** and the tests in **`tests.py`**. Run with `python app.py` and `python tests.py`.
 
 ## Example output (valid input)
 
